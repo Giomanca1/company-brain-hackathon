@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Knowledge graph - Al Dente Brain</title>
+  <meta name="description" content="Al Dente company network: customers, products, raw materials and suppliers." />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js" defer></script>
+  <script src="/static/graph.js" defer></script>
+</head>
+<body class="graph-page">
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="graph-topbar">
+      <a class="back-home" href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Al Dente Brain
+      </a>
+    </header>
+
+    <section class="graph-standalone" aria-label="Knowledge graph">
+      <div class="graph-header">
+        <div>
+          <span class="section-kicker">Company map</span>
+          <h2>Knowledge graph</h2>
+          <p class="graph-stats" id="graph-stats">Loading company network...</p>
+          <div class="graph-search-wrap">
+            <input
+              type="search"
+              id="graph-search"
+              class="graph-search"
+              placeholder="Find product, customer, supplier…"
+              autocomplete="off"
+              aria-label="Search graph nodes"
+            />
+            <div class="graph-search-results" id="graph-search-results"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="graph-shell">
+        <div id="graph-network" role="img" aria-label="Knowledge graph visualization"></div>
+        <aside class="graph-detail" id="graph-detail">
+          <span class="detail-kicker">Explore</span>
+          <h3>Company network</h3>
+          <p>Zoom in or hover nodes for full product names. SKU codes show at medium zoom. Double-click the customer cluster to expand.</p>
+        </aside>
+      </div>
+
+      <div class="graph-legend">
+        <span><span class="legend-dot brain"></span>Brain</span>
+        <span><span class="legend-dot customer"></span>Customer</span>
+        <span><span class="legend-dot product"></span>Product</span>
+        <span><span class="legend-dot raw"></span>Raw material</span>
+        <span><span class="legend-dot supplier"></span>Supplier</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

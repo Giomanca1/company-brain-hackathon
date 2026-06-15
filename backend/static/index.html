@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Al Dente Brain - Company Knowledge</title>
+  <meta name="description" content="Grounded answers from Al Dente CRM, ERP, calls and knowledge base." />
+  <style>
+    :root{--bg:#0a1b45;--paper:#13296b;--ink:#FBE7A6;--muted:#C7BD93;--line:rgba(255,210,120,.18);--gold:#FFC23D;--gold2:#FFDD7A;--gold3:#FFD15C;--basil:#79C77E;--shadow:0 18px 48px rgba(0,0,0,.45);--sans:"Avenir Next","Segoe UI",system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font:15px/1.55 var(--sans);color:var(--ink);background:radial-gradient(circle at 20% 12%,rgba(64,116,255,.38),transparent 34%),linear-gradient(180deg,#0d245a 0%,var(--bg) 55%,#07142f 100%)}
+    button,textarea{font:inherit}button{border:0;background:none;color:inherit;cursor:pointer}.app{position:relative;max-width:1080px;min-height:100vh;margin:0 auto;padding:28px 22px 72px}.page-glow{position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.34) 1px,transparent 1px);background-size:44px 44px;opacity:.25}
+    .menu-btn{position:fixed;top:22px;right:24px;z-index:10;display:grid;gap:5px;width:46px;height:46px;place-content:center;background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:50%;box-shadow:0 10px 26px rgba(70,43,12,.12)}.menu-btn span:not(.sr-only){display:block;width:20px;height:2px;border-radius:999px;background:var(--ink)}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    .search-hero{display:flex;min-height:calc(100vh - 56px);flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:30px 0 20px}.brand{text-align:center;width:100%}.pasta-logo{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.8vw,22px);margin:0;line-height:.95}.pasta-word{display:inline-flex;gap:clamp(2px,.45vw,7px)}
+    .pasta-letter{position:relative;display:inline-grid;min-width:clamp(24px,4.4vw,58px);height:clamp(42px,7vw,84px);place-items:center;color:transparent;font:900 clamp(36px,7vw,86px)/1 var(--sans);letter-spacing:-.09em;-webkit-text-stroke:1px rgba(86,46,10,.22);background:linear-gradient(120deg,#fff3b8 0%,var(--gold2) 22%,var(--gold) 52%,#bd7925 80%,#fff0a4 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 rgba(123,77,22,.44)) drop-shadow(0 10px 16px rgba(150,95,28,.18))}
+    .pasta-letter:before{content:"";position:absolute;left:11%;right:8%;top:52%;height:8px;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(97,58,14,.36) 0 2px,rgba(255,246,201,.55) 2px 4px,transparent 4px 8px),linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);opacity:.78;transform:rotate(-7deg);mix-blend-mode:soft-light}.brand-sub{max-width:660px;margin:16px auto 0;color:var(--muted);font-size:clamp(15px,1.9vw,18px)}
+    .prompt-bar{width:min(100%,760px)}.prompt-inner{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 10px 9px 22px;background:#fff;border:1px solid rgba(96,65,25,.18);border-radius:999px;box-shadow:var(--shadow)}.prompt-icon{display:block;width:23px!important;height:23px!important;flex:0 0 23px;color:#9a8974}#prompt-input{flex:1;min-height:26px;max-height:104px;padding:4px 0;border:0;outline:0;background:transparent;color:var(--ink);resize:none;font-size:16px;line-height:1.45}.send-btn{display:grid;width:46px;height:46px;flex:0 0 46px;place-items:center;border-radius:50%;background:linear-gradient(145deg,#ffe08a,var(--gold));box-shadow:0 8px 20px rgba(229,166,45,.28)}.send-icon svg{display:block;width:20px;height:20px}.send-spinner{display:none}
+    .preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%}.preset-box{min-height:150px;padding:16px;background:rgba(255,253,247,.76);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px rgba(70,43,12,.08)}.preset-box h2{margin:0 0 10px;color:var(--gold3);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.preset-question{display:block;width:100%;margin-top:8px;padding:10px 11px;text-align:left;background:rgba(255,255,255,.78);border:1px solid rgba(96,65,25,.12);border-radius:12px;font-size:13px}.status-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}.status-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;color:var(--muted);background:rgba(255,253,247,.76);border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.chip-dot{width:7px;height:7px;background:var(--basil);border-radius:50%}
+    .chat-panel{width:min(100%,860px);margin:0 auto}.graph-section{max-height:0;overflow:hidden;opacity:0;visibility:hidden}.graph-section.is-open{max-height:980px;margin-top:42px;padding-top:28px;opacity:1;visibility:visible;border-top:1px solid var(--line)}
+    @media(max-width:900px){.app{padding:24px 16px 56px}.search-hero{justify-content:flex-start;padding-top:72px}.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.preset-grid{grid-template-columns:1fr}.pasta-letter{min-width:23px;height:45px;font-size:42px}.prompt-inner{min-height:56px;padding:8px 8px 8px 16px}}
+  </style>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/brain.js" defer></script>
+  <script src="/static/chat.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <button class="menu-btn" id="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="menu-panel" id="main-menu" aria-label="Main menu">
+      <a class="menu-item" href="/static/graph.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.6 7.4 11 15.4 M17.2 8.6 13 15.6 M7.4 6.6 16.4 7.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="5" cy="6" r="2.3" fill="currentColor"/>
+          <circle cx="19" cy="7.4" r="2.3" fill="currentColor"/>
+          <circle cx="12" cy="17" r="2.6" fill="currentColor"/>
+        </svg>
+        <span>Knowledge graph<span class="menu-item-sub">Customers · products · suppliers</span></span>
+      </a>
+    </nav>
+
+    <section class="search-hero" id="hero">
+      <header class="brand">
+        <h1 class="pasta-logo" aria-label="Al Dente Brain">
+          <span class="pasta-word">
+            <span class="pasta-letter rigatoni">A</span>
+            <span class="pasta-letter fusilli">L</span>
+          </span>
+          <span class="pasta-word">
+            <span class="pasta-letter penne">D</span>
+            <span class="pasta-letter spaghetti">E</span>
+            <span class="pasta-letter rigatoni">N</span>
+            <span class="pasta-letter farfalle">T</span>
+            <span class="pasta-letter fusilli">E</span>
+          </span>
+          <span class="pasta-word">
+            <span class="pasta-letter spaghetti">B</span>
+            <span class="pasta-letter penne">R</span>
+            <span class="pasta-letter rigatoni">A</span>
+            <span class="pasta-letter fusilli">I</span>
+            <span class="pasta-letter farfalle">N</span>
+          </span>
+        </h1>
+        <p class="brand-sub">Ask the company brain. It answers from CRM, ERP, calls and the knowledge base.</p>
+      </header>
+
+      <form class="prompt-bar" id="prompt-form">
+        <div class="prompt-inner">
+          <svg class="prompt-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <textarea
+            id="prompt-input"
+            rows="1"
+            placeholder="Ask a question about customers, stock, calls, products..."
+            aria-label="Your question"
+          ></textarea>
+          <button type="submit" class="send-btn" id="send-btn" aria-label="Send question">
+            <span class="send-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h12M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="send-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <section class="preset-grid" aria-label="Suggested questions by category">
+        <article class="preset-box">
+          <h2>CRM</h2>
+          <button class="preset-question" type="button" data-question="How many open opportunities does Primato Supermercati have?">Open opportunities for Primato</button>
+          <button class="preset-question" type="button" data-question="Which customers have unpaid invoices?">Customers with unpaid invoices</button>
+        </article>
+        <article class="preset-box">
+          <h2>ERP</h2>
+          <button class="preset-question" type="button" data-question="Is PAS-PEN-500 below minimum stock?">Check stock for PAS-PEN-500</button>
+          <button class="preset-question" type="button" data-question="Which semolina does PAS-SPA-500 use?">Semolina used by PAS-SPA-500</button>
+        </article>
+        <article class="preset-box">
+          <h2>Calls</h2>
+          <button class="preset-question" type="button" data-question="What was the last complaint from NordSpesa?">Latest NordSpesa complaint</button>
+          <button class="preset-question" type="button" data-question="Summarize the most recent negotiation call.">Recent negotiation summary</button>
+        </article>
+        <article class="preset-box">
+          <h2>Knowledge base</h2>
+          <button class="preset-question" type="button" data-question="What is the shelf life of PAS-SPA-500?">Shelf life for PAS-SPA-500</button>
+          <button class="preset-question" type="button" data-question="Does the complaint qualify for a return?">Return policy check</button>
+        </article>
+      </section>
+
+      <div class="status-chips" aria-label="System status">
+        <span class="status-chip"><span class="chip-dot"></span>Grounded answers</span>
+        <span class="status-chip"><span class="chip-dot"></span>Real sources</span>
+        <span class="status-chip"><span class="chip-dot"></span>Graph available</span>
+      </div>
+    </section>
+
+    <section class="chat-panel" id="chat-panel" aria-live="polite">
+      <div class="chat-messages" id="chat-messages"></div>
+    </section>
+  </main>
+</body>
+</html>
